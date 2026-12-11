@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Question Six</title>
+</head>
+<body>
+<div id="box" style="width:200px; height:200px; background-color:gray;"></div>
+<p>Press the Space key</p>
+<script>
+document.addEventListener("keydown", function (event) {
+  if (event.code == "Space") {
+    let r = Math.floor(Math.random() * 256);
+    let g = Math.floor(Math.random() * 256);
+    let b = Math.floor(Math.random() * 256);
+
+    document.getElementById("box").style.backgroundColor = "rgb(" + r + "," + g + "," + b + ")";
+  }
+});
+</script>
+</body>
+</html>
