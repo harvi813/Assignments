@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Question Five</title>
+</head>
+<body>
+<form id="myForm">
+  <input type="text" id="nameInput" placeholder="Enter your name">
+  <button type="submit">Submit</button>
+</form>
+<p id="message"></p>
+<script>
+ document.getElementById("myForm").addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  var name = document.getElementById("nameInput").value;
+  document.getElementById("message").innerHTML = "Thank you, " + name + "!";
+  document.getElementById("nameInput").value = "";
+});
+</script>
+</body>
+</html>
