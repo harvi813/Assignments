@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Question Nine</title>
+</head>
+<body>
+<p id="quote">Click the button to see a quote.</p>
+<p id="author"></p>
+<button onclick="newQuote()">New Quote</button>
+<script>
+    let quotes = [
+  { text: "The only way to do great work is to love what you do.", author: "Steve Jobs" },
+  { text: "Well done is better than well said.", author: "Benjamin Franklin" },
+  { text: "First, solve the problem. Then, write the code.", author: "John Johnson" },
+  { text: "Simplicity is the soul of efficiency.", author: "Austin Freeman" }
+  ];
+
+function newQuote() {
+  let index = Math.floor(Math.random() * quotes.length);
+
+  document.getElementById("quote").innerHTML = quotes[index].text;
+  document.getElementById("author").innerHTML = "- " + quotes[index].author;
+  }
+</script>
+</body>
+</html>
