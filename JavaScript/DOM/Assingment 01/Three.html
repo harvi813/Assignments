@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Question Three</title>
+</head>
+<body>
+<div id="box">Hello, I am a box</div>
+<button onclick="toggleBox()">Toggle</button>
+<script>
+   let isOn = false;
+
+function toggleBox() {
+  let box = document.getElementById("box");
+
+  if (isOn == false) {
+    box.innerHTML = "The box has changed!";
+    box.style.backgroundColor = "yellow";
+    isOn = true;
+  } else {
+    box.innerHTML = "Hello, I am a box";
+    box.style.backgroundColor = "lightblue";
+    isOn = false;
+  }
+}
+</script>
+</body>
+</html>
