@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Question Four</title>
+</head>
+<body>
+<input type="text" id="myInput" oninput="countChars()">
+<p>Characters: <span id="count">0</span></p>
+<script>
+ function countChars() {
+  var text = document.getElementById("myInput").value;
+  var count = document.getElementById("count");
+
+  count.innerHTML = text.length;
+
+  if (text.length > 40) {
+    count.style.color = "red";
+  } else {
+    count.style.color = "black";
+  }
+}
+</script>
+</body>
+</html>
