@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thirty Nine</title>
+</head>
+<body>
+    <h1 id="h">Press Escape</h1>
+<script>
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    document.body.style.background = "black";
+    document.getElementById("h").textContent = "Exit mode";
+    document.getElementById("h").style.color = "white";
+  }
+});
+</script>
+</body>
+</html>
