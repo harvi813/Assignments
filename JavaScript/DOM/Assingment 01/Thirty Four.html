@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thirty Four</title>
+</head>
+<body>
+    <form id="f"><input type="number" id="age" min="0" placeholder="Age" required><button>Check</button></form><p id="out"></p>
+<script>
+document.getElementById("f").onsubmit = e => {
+  e.preventDefault();
+  document.getElementById("out").textContent = Number(document.getElementById("age").value) >= 18 ? "Eligible" : "Not eligible";
+};
+</script>
+</body>
+</html>
