@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forty Three</title>
+</head>
+<body>
+    <h1>Points: <span id="n">0</span></h1><button id="btn">Add Point</button>
+<script>
+let points = 0;
+document.getElementById("btn").onclick = () => {
+  points++;
+  document.getElementById("n").textContent = points;
+  if (points >= 20) document.getElementById("n").style.color = "gold";
+};
+</script>
+</body>
+</html>
