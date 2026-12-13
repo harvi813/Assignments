@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forty Two</title>
+</head>
+<body>
+    <h1 id="n">0</h1><button id="up">+10</button><button id="down">-10</button>
+<script>
+let count = 0;
+function change(step) {
+  count += step;
+  document.getElementById("n").textContent = count;
+  document.getElementById("n").style.color = count > 50 ? "green" : count < 0 ? "red" : "black";
+}
+document.getElementById("up").onclick = () => change(10);
+document.getElementById("down").onclick = () => change(-10);
+</script>
+</body>
+</html>
