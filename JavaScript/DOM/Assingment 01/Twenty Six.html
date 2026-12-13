@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twenty Six</title>
+</head>
+<body>
+    <input id="in"><p>Characters: <span id="c">0</span></p>
+<script>
+document.getElementById("in").oninput = () => {
+  const n = document.getElementById("in").value.length;
+  document.getElementById("c").textContent = n;
+  document.getElementById("c").style.color = n > 35 ? "red" : "black";
+};
+</script>
+</body>
+</html>
