@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twenty Eight</title>
+</head>
+<body>
+    <input id="in" style="border:2px solid gray"><p id="c">0</p>
+<script>
+document.getElementById("in").oninput = () => {
+  const n = document.getElementById("in").value.length;
+  document.getElementById("c").textContent = n;
+  document.getElementById("in").style.borderColor = n >= 25 ? "orange" : "gray";
+};
+</script>
+</body>
+</html>
