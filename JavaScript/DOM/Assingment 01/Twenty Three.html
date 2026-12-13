@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twenty Three</title>
+</head>
+<body>
+    <div id="msg" style="color:white; background:green; padding:15px">Success!</div><button id="btn">Toggle</button>
+<script>
+let ok = true;
+document.getElementById("btn").onclick = () => {
+  ok = !ok;
+  document.getElementById("msg").textContent = ok ? "Success!" : "Error!";
+  document.getElementById("msg").style.background = ok ? "green" : "red";
+};
+</script>
+</body>
+</html>
