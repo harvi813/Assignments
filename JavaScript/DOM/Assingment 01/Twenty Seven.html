@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twenty Seven</title>
+</head>
+<body>
+    <textarea id="t" maxlength="80"></textarea><p id="c">Characters remaining: 80</p>
+<script>
+document.getElementById("t").oninput = () => {
+  const left = 80 - document.getElementById("t").value.length;
+  document.getElementById("c").textContent = "Characters remaining: " + left;
+  document.getElementById("c").style.color = left < 15 ? "red" : "black";
+};
+</script>
+</body>
+</html>
