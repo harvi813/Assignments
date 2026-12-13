@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thirty Five</title>
+</head>
+<body>
+    <form id="f"><textarea id="t" required></textarea><br><button>Comment</button></form><ul id="list"></ul>
+<script>
+document.getElementById("f").onsubmit = e => {
+  e.preventDefault();
+  const li = document.createElement("li");
+  li.textContent = document.getElementById("t").value;
+  document.getElementById("list").appendChild(li);
+  document.getElementById("t").value = "";
+};
+</script>
+</body>
+</html>
