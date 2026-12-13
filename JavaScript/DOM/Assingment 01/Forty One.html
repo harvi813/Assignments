@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forty One</title>
+</head>
+<body>
+    <h1 id="n">0</h1><button id="inc">Increase</button><button id="dec">Decrease</button><button id="res">Reset</button>
+<script>
+let count = 0;
+function show() {
+  document.getElementById("n").textContent = count;
+  document.getElementById("n").style.color = count > 0 ? "green" : count < 0 ? "red" : "black";
+}
+document.getElementById("inc").onclick = () => { count++; show(); };
+document.getElementById("dec").onclick = () => { count--; show(); };
+document.getElementById("res").onclick = () => { count = 0; show(); };
+</script>
+</body>
+</html>
