@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forty Six</title>
+</head>
+<body>
+    <button id="btn">Change color</button>
+<script>
+const colors = [["Beige", "beige"], ["Mint", "#d5f5e3"], ["Lavender", "lavender"]];
+let i = 0;
+document.getElementById("btn").onclick = () => {
+  const [name, color] = colors[i];
+  document.body.style.background = color;
+  document.getElementById("btn").textContent = name;
+  i = (i + 1) % colors.length;
+};
+</script>
+</body>
+</html>
