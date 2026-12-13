@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thirty Six</title>
+</head>
+<body>
+    <p>Press Space</p><div id="box" style="width:150px; height:150px; background:gray"></div>
+<script>
+const randomColor = () => `hsl(${Math.random() * 360}, 70%, 55%)`;
+document.addEventListener("keydown", e => {
+  if (e.code === "Space") {
+    e.preventDefault();
+    document.getElementById("box").style.background = randomColor();
+  }
+});
+</script>
+</body>
+</html>
