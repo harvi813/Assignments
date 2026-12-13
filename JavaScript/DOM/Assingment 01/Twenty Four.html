@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twenty Four</title>
+</head>
+<body>
+    <h2 id="st" style="color:green">● Online</h2><button id="btn">Switch</button>
+<script>
+let online = true;
+document.getElementById("btn").onclick = () => {
+  online = !online;
+  document.getElementById("st").textContent = online ? "● Online" : "● Offline";
+  document.getElementById("st").style.color = online ? "green" : "gray";
+};
+</script>
+</body>
+</html>
