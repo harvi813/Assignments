@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nineteen</title>
+</head>
+<body>
+    <div id="card" style="border:1px solid #ccc; padding:20px; width:200px">Card</div><br><button id="btn">Apply</button>
+<script>
+document.getElementById("btn").onclick = () => {
+  document.getElementById("card").style.boxShadow = "0 4px 12px gray";
+  document.getElementById("card").style.backgroundColor = "lightgray";
+};
+</script>
+</body>
+</html>
