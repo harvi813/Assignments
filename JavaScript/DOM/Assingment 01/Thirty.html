@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thirty</title>
+</head>
+<body>
+    <input type="search" id="s" placeholder="Search"><p id="c">0</p>
+<script>
+document.getElementById("s").oninput = () => {
+  const n = document.getElementById("s").value.length;
+  document.getElementById("c").textContent = n;
+  document.getElementById("c").style.color = n > 40 ? "red" : "black";
+  document.getElementById("c").style.fontWeight = n > 40 ? "bold" : "normal";
+};
+</script>
+</body>
+</html>
