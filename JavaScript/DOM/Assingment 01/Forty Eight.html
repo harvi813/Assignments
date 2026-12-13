@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forty Eight</title>
+</head>
+<body>
+    <h1>Hello</h1><button id="btn">High Contrast View</button>
+<script>
+let high = false;
+document.getElementById("btn").onclick = () => {
+  high = !high;
+  document.body.style.background = high ? "black" : "";
+  document.body.style.color = high ? "yellow" : "";
+  document.getElementById("btn").textContent = high ? "Normal View" : "High Contrast View";
+};
+</script>
+</body>
+</html>
