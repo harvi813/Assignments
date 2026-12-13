@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twenty One</title>
+</head>
+<body>
+    <div id="box" style="padding:30px; width:150px; background:salmon">Locked</div><br><button id="btn">Toggle</button>
+<script>
+let locked = true;
+document.getElementById("btn").onclick = () => {
+  locked = !locked;
+  document.getElementById("box").textContent = locked ? "Locked" : "Unlocked";
+  document.getElementById("box").style.background = locked ? "salmon" : "lightgreen";
+};
+</script>
+</body>
+</html>
