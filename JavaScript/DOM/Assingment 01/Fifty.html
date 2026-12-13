@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fifty</title>
+</head>
+<body>
+    <h1>Theme Demo</h1><button id="btn">Switch to Cool</button>
+<script>
+let warm = true;
+function apply() {
+  document.body.style.background = warm ? "#ffe0b2" : "#bbdefb";
+  document.body.style.color = warm ? "#bf360c" : "#0d47a1";
+  document.getElementById("btn").textContent = warm ? "Switch to Cool" : "Switch to Warm";
+}
+document.getElementById("btn").onclick = () => { warm = !warm; apply(); };
+apply();
+</script>
+</body>
+</html>
