@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thirty Two</title>
+</head>
+<body>
+    <form id="f"><input type="email" id="email" placeholder="Email" required><br><textarea id="msg" placeholder="Message" required></textarea><br><button>Send</button></form><p id="out"></p>
+<script>
+document.getElementById("f").onsubmit = e => {
+  e.preventDefault();
+  document.getElementById("out").textContent = `Received! Email: ${document.getElementById("email").value}, Message: ${document.getElementById("msg").value}`;
+};
+</script>
+</body>
+</html>
