@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fifty Four</title>
+</head>
+<body>
+    <h2 id="out"></h2><button id="btn">New Animal</button>
+<script>
+const animals = ["Lion", "Tiger", "Panda", "Elephant", "Fox", "Otter"];
+let last = -1;
+document.getElementById("btn").onclick = () => {
+  let i;
+  do {
+    i = Math.floor(Math.random() * animals.length);
+  } while (i === last);
+  last = i;
+  document.getElementById("out").textContent = animals[i];
+};
+</script>
+</body>
+</html>
