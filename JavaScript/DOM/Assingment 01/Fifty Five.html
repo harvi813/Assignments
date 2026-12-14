@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fifty Five</title>
+</head>
+<body>
+    <p id="q"></p><p id="a"></p><button id="btn">New Quote</button>
+<script>
+const quotes = [
+  { text: "Imagination is more important than knowledge.", author: "Albert Einstein" },
+  { text: "The only thing we have to fear is fear itself.", author: "Franklin D. Roosevelt" },
+  { text: "I think, therefore I am.", author: "René Descartes" }
+];
+document.getElementById("btn").onclick = () => {
+  const q = quotes[Math.floor(Math.random() * quotes.length)];
+  document.getElementById("q").textContent = q.text;
+  document.getElementById("a").textContent = "— " + q.author;
+};
+</script>
+</body>
+</html>
