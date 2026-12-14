@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fifty Two</title>
+</head>
+<body>
+    <div id="box" style="width:150px; height:150px; border:1px solid"></div><button id="btn">Color</button>
+<script>
+const colors = ["red", "blue", "green", "orange", "purple", "pink"];
+document.getElementById("btn").onclick = () => {
+  const i = Math.floor(Math.random() * colors.length);
+  document.getElementById("box").style.background = colors[i];
+};
+</script>
+</body>
+</html>
