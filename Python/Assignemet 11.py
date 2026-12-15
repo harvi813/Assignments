@@ -50,3 +50,16 @@ for i in range(len(sentences)):
     if length>max:
         max=length
 print(max)
+
+# 5.
+nums = [-2, 1, -3, 4, -1, 2, 1, -5, 4]
+large=0
+for i in range(len(nums)):
+    sum=0
+    for j in range(i,len(nums)):
+        sum+=nums[j]
+        if sum>large:
+           large=sum
+print(large)
+
+# 6.
