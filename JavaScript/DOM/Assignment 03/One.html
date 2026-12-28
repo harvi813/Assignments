@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One</title>
+</head>
+<body>
+<p id="result"></p>
+<button id="btn">Show Favorite Color</button>
+
+<script>
+    localStorage.setItem("favColor", "Blue");
+
+    let btn = document.querySelector("#btn");
+    let result = document.querySelector("#result");
+
+    btn.addEventListener("click", function() {
+        let color = localStorage.getItem("favColor");
+        result.textContent = "My favorite color is " + color;
+    });
+</script>
+</body>
+</html>
