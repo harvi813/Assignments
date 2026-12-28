@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seven</title>
+</head>
+<body>
+<form id="draftForm">
+    <input type="text" id="name" placeholder="Name">
+    <input type="email" id="email" placeholder="Email">
+    <textarea id="message" placeholder="Message"></textarea>
+</form>
+<script>
+  let nameInput = document.querySelector("#name");
+let emailInput = document.querySelector("#email");
+let messageInput = document.querySelector("#message");
+
+function saveDraft() {
+
+    let draft = {
+        name: nameInput.value,
+        email: emailInput.value,
+        message: messageInput.value
+    };
+
+    localStorage.setItem("draft", JSON.stringify(draft));
+}
+
+function loadDraft() {
+
+    let savedDraft = localStorage.getItem("draft");
+
+    if (savedDraft) {
+
+        let draft = JSON.parse(savedDraft);
+
+        nameInput.value = draft.name || "";
+        emailInput.value = draft.email || "";
+        messageInput.value = draft.message || "";
+    }
+}
+
+nameInput.addEventListener("input", saveDraft);
+emailInput.addEventListener("input", saveDraft);
+messageInput.addEventListener("input", saveDraft);
+  
+loadDraft();
+</script>
+</body>
+</html>
