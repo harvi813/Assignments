@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seven</title>
+</head>
+<body>
+<input type="text" id="todoInput" placeholder="Enter todo">
+<button id="addBtn">Add Todo</button>
+
+<ul id="todoList"></ul>
+  <script>
+    let input = document.querySelector("#todoInput");
+    let addBtn = document.querySelector("#addBtn");
+    let list = document.querySelector("#todoList");
+
+function getTodos() {
+    return JSON.parse(localStorage.getItem("todos")) || [];
+}
+
+function saveTodos(todos) {
+    localStorage.setItem("todos", JSON.stringify(todos));
+}
+
+addBtn.addEventListener("click", function() {
+    let task = input.value.trim();
+    if (task === "") return;
+    let todos = getTodos();
+
+    todos.push({
+        id: Date.now(),
+        task: task,
+        completed: false
+    });
+    saveTodos(todos);
+    input.value = "";
+    displayTodos();
+});
+
+function displayTodos() {
+    let todos = getTodos();
+
+    list.innerHTML = "";
+    todos.forEach(function(todo) {
+        let li = document.createElement("li");
+
+        let span = document.createElement("span");
+        span.textContent = todo.task;
+
+        if (todo.completed) {
+            span.style.textDecoration = "line-through";
+        }
+      
+        let completeBtn = document.createElement("button");
+        completeBtn.textContent = "Complete";
+
+        completeBtn.addEventListener("click", function() {
+            toggleTodo(todo.id);
+        });
+
+        let deleteBtn = document.createElement("button");
+        deleteBtn.textContent = "Delete";
+
+        deleteBtn.addEventListener("click", function() {
+            deleteTodo(todo.id);
+        });
+
+        li.appendChild(span);
+        li.appendChild(completeBtn);
+        li.appendChild(deleteBtn);
+
+        list.appendChild(li);
+    });
+}
+
+function toggleTodo(id) {
+    let todos = getTodos();
+
+    todos = todos.map(function(todo) {
+        if (todo.id === id) {
+            todo.completed = !todo.completed;
+        }
+
+        return todo;
+    });
+
+    saveTodos(todos);
+    displayTodos();
+}
+
+function deleteTodo(id) {
+    let todos = getTodos();
+
+    todos = todos.filter(function(todo) {
+        return todo.id !== id;
+    });
+
+    saveTodos(todos);
+    displayTodos();
+}
+
+displayTodos();
+  </script>
+</body>
+</html>
