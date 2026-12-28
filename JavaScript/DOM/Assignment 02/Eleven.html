@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seven</title>
+</head>
+<body>
+  <button id="addBtn">Add Product</button>
+  <div id="cart"></div>
+  <h3>Total: ₹<span id="total">0</span></h3>
+  
+  <script>
+    let addBtn = document.querySelector("#addBtn");
+let cartDiv = document.querySelector("#cart");
+let totalDiv = document.querySelector("#total");
+
+function getCart() {
+    return JSON.parse(localStorage.getItem("cart")) || [];
+}
+
+function saveCart(cart) {
+    localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+function addProduct(product) {
+    let cart = getCart();
+
+    let existing = cart.find(function(item) {
+        return item.id === product.id;
+    });
+
+    if (existing) {
+        existing.quantity++;
+    } else {
+        cart.push(product);
+    }
+
+    saveCart(cart);
+    displayCart();
+}
+
+function updateQuantity(id, quantity) {
+    let cart = getCart();
+
+    cart = cart.map(function(item) {
+        if (item.id === id) {
+            item.quantity = quantity;
+        }
+
+        return item;
+    }).filter(function(item) {
+        return item.quantity > 0;
+    });
+
+    saveCart(cart);
+    displayCart();
+}
+
+function removeProduct(id) {
+    let cart = getCart();
+
+    cart = cart.filter(function(item) {
+        return item.id !== id;
+    });
+
+    saveCart(cart);
+    displayCart();
+}
+
+function calculateTotal(cart) {
+    return cart.reduce(function(total, item) {
+        return total + item.price * item.quantity;
+    }, 0);
+}
+
+function displayCart() {
+    let cart = getCart();
+
+    cartDiv.innerHTML = "";
+
+    cart.forEach(function(item) {
+        let div = document.createElement("div");
+
+        let name = document.createElement("span");
+        name.textContent = item.name + " - ₹" + item.price + " ";
+
+        let quantity = document.createElement("input");
+        quantity.type = "number";
+        quantity.min = "0";
+        quantity.value = item.quantity;
+
+        quantity.addEventListener("change", function() {
+            let newQuantity = Math.floor(Number(quantity.value));
+
+            if (!Number.isFinite(newQuantity) || newQuantity < 0) {
+                newQuantity = 0;
+            }
+
+            updateQuantity(item.id, newQuantity);
+        });
+
+        let deleteBtn = document.createElement("button");
+        deleteBtn.textContent = "Remove";
+
+        deleteBtn.addEventListener("click", function() {
+            removeProduct(item.id);
+        });
+
+        div.appendChild(name);
+        div.appendChild(quantity);
+        div.appendChild(deleteBtn);
+
+        cartDiv.appendChild(div);
+    });
+
+    totalDiv.textContent = calculateTotal(cart);
+}
+addBtn.addEventListener("click", function() {
+    addProduct({
+        id: 1,
+        name: "Keyboard",
+        price: 1500,
+        quantity: 1
+    });
+});
+displayCart();
+  </script>
+</body>
+</html>
