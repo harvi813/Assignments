@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Two</title>
+</head>
+<body>
+  <input type="number" id="age" placeholder="Enter your age">
+<button id="btn">Save Age</button>
+
+<script>
+    let age = document.querySelector("#age");
+    let btn = document.querySelector("#btn");
+
+    btn.addEventListener("click", function() {
+        localStorage.setItem("userAge", age.value);
+        alert("Age saved!");
+    });
+</script>
+</body>
+</html>
