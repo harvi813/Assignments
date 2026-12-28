@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seven</title>
+</head>
+<body>
+  <form id="loginForm">
+    <input type="email" id="email" placeholder="Enter email">
+    <label>
+        <input type="checkbox" id="remember">
+        Remember Me </label>
+    <button type="submit">Login</button>
+</form>
+  <script>
+    let email = document.querySelector("#email");
+let remember = document.querySelector("#remember");
+let form = document.querySelector("#loginForm");
+
+let savedEmail = localStorage.getItem("email");
+
+if (savedEmail) {
+    email.value = savedEmail;
+    remember.checked = true;
+}
+    
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    if (remember.checked) {
+        localStorage.setItem("email", email.value);
+    } else {
+        localStorage.removeItem("email");
+    }
+});
+  </script>
+</body>
+</html>
