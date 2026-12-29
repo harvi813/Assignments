@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<button class="theme" data-theme="light">Light</button>
+<button class="theme" data-theme="dark">Dark</button>
+<button class="theme" data-theme="blue">Blue</button>
+
+  <script>
+    let buttons = document.querySelectorAll(".theme");
+
+function applyTheme(theme) {
+
+    if (theme === "light") {
+        document.body.style.backgroundColor = "white";
+        document.body.style.color = "black";
+    }
+
+    else if (theme === "dark") {
+        document.body.style.backgroundColor = "#222";
+        document.body.style.color = "white";
+    }
+
+    else if (theme === "blue") {
+        document.body.style.backgroundColor = "lightblue";
+        document.body.style.color = "darkblue";
+    }
+}
+
+buttons.forEach(function(btn) {
+
+    btn.addEventListener("click", function() {
+
+        let theme = btn.dataset.theme;
+        localStorage.setItem("theme", theme);
+        applyTheme(theme);
+
+    });
+
+});
+
+    let savedTheme = localStorage.getItem("theme") || "light";
+    applyTheme(savedTheme);
+  </script>
+</body>
+</html>
