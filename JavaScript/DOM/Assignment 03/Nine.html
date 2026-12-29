@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seven</title>
+</head>
+<body>
+  <h2 class="score"></h2>
+<button class="btn">Add 10 Points</button>
+
+<script>
+    let score = Number(localStorage.getItem("score")) || 0;
+
+    let scoreDisplay = document.querySelector('.score');
+    let btn = document.querySelector('.btn');
+
+    scoreDisplay.textContent = "Score: " + score;
+
+    btn.addEventListener("click", function() {
+
+        score += 10;
+
+        localStorage.setItem("score", score);
+
+        scoreDisplay.textContent = "Score: " + score;
+    });
+</script>
+</body>
+</html>
