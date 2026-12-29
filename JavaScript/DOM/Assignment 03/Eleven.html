@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<button id="saveBtn">Save Data</button>
+<button id="removeBtn">Remove Name</button>
+
+<script>
+    let saveBtn = document.querySelector("#saveBtn");
+    let removeBtn = document.querySelector("#removeBtn");
+
+    saveBtn.addEventListener("click", function() {
+        localStorage.setItem("name", "Harvi");
+        localStorage.setItem("age", 18);
+        localStorage.setItem("city", "Ahmedabad");
+
+        alert("Data saved!");
+    });
+    removeBtn.addEventListener("click", function() {
+        localStorage.removeItem("name");
+
+        alert("Name removed!");
+    });
+</script>
+</body>
+</html>
