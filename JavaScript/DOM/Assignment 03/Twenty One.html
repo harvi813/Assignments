@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+  <button class="fontBtn" data-size="small">Small</button>
+<button class="fontBtn" data-size="medium">Medium</button>
+<button class="fontBtn" data-size="large">Large</button>
+
+<p id="content">Welcome to JavaScript!</p>
+
+
+  <script>
+    let buttons = document.querySelectorAll(".fontBtn");
+
+function applyFontSize(size) {
+
+    if (size === "small") {
+        document.body.style.fontSize = "12px";
+    }
+
+    else if (size === "medium") {
+        document.body.style.fontSize = "18px";
+    }
+
+    else if (size === "large") {
+        document.body.style.fontSize = "24px";
+    }
+
+}
+
+buttons.forEach(function(btn) {
+
+    btn.addEventListener("click", function() {
+
+        let size = btn.dataset.size;
+
+        localStorage.setItem("fontSize", size);
+
+        applyFontSize(size);
+
+    });
+
+});
+
+let savedSize = localStorage.getItem("fontSize") || "medium";
+
+applyFontSize(savedSize);
+  </script>
+</body>
+</html>
