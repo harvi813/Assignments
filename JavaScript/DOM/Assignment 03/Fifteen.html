@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+  <input type="text" id="movieInput" placeholder="Enter movie name">
+<button id="addBtn">Add Movie</button>
+
+<ul id="movieList"></ul>
+  <script>
+let input = document.querySelector("#movieInput");
+let btn = document.querySelector("#addBtn");
+let list = document.querySelector("#movieList");
+
+function getMovies() {
+    return JSON.parse(localStorage.getItem("movies")) || [];
+}
+
+function saveMovies(movies) {
+    localStorage.setItem("movies", JSON.stringify(movies));
+}
+
+function displayMovies() {
+    let movies = getMovies();
+
+    list.innerHTML = "";
+
+    movies.forEach(function(movie) {
+        let li = document.createElement("li");
+        li.textContent = movie;
+        list.appendChild(li);
+    });
+}
+
+btn.addEventListener("click", function() {
+    let movie = input.value.trim();
+    if (movie === "") return;
+    let movies = getMovies();
+  
+    movies.push(movie);
+    saveMovies(movies);
+    input.value = "";
+    displayMovies();
+});
+
+displayMovies();
+  </script>
+</body>
+</html>
