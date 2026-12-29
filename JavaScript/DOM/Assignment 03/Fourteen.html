@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+  <h2>My Favorite Movies</h2>
+<button id="btn">Show Movies</button>
+<ul id="movieList"></ul>
+  <script>
+    let movies = [
+    "Inception",
+    "Interstellar",
+    "Avengers",
+    "Titanic",
+    "Avatar"
+];
+
+function saveMovies(moviesArray) {
+    localStorage.setItem("movies", JSON.stringify(moviesArray));
+}
+
+function getMovies() {
+    return JSON.parse(localStorage.getItem("movies")) || [];
+}
+
+let btn = document.querySelector("#btn");
+let list = document.querySelector("#movieList");
+
+saveMovies(movies);
+
+btn.addEventListener("click", function() {
+    let savedMovies = getMovies();
+
+    list.innerHTML = "";
+
+    savedMovies.forEach(function(movie) {
+        let li = document.createElement("li");
+        li.textContent = movie;
+        list.appendChild(li);
+    });
+});
+  </script>
+</body>
+</html>
