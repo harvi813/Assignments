@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<h2>Feedback Form</h2>
+<input type="text" id="name" placeholder="Enter Name">
+<br><br>
+<textarea id="feedback" placeholder="Enter Feedback"></textarea>
+
+  <script>
+let nameInput = document.querySelector("#name");
+let feedbackInput = document.querySelector("#feedback");
+
+function saveDraft() {
+
+    let draft = {
+        name: nameInput.value,
+        feedback: feedbackInput.value
+    };
+
+    localStorage.setItem("feedbackDraft", JSON.stringify(draft));
+
+}
+
+nameInput.addEventListener("input", saveDraft);
+
+feedbackInput.addEventListener("input", saveDraft);
+  </script>
+</body>
+</html>
