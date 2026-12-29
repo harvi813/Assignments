@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+  <input type="text" id="movieInput" placeholder="Enter movie">
+<button id="addBtn">Add Movie</button>
+
+<ul id="movieList"></ul>
+  <script>
+    let input = document.querySelector("#movieInput");
+let btn = document.querySelector("#addBtn");
+let list = document.querySelector("#movieList");
+
+function getMovies() {
+    return JSON.parse(localStorage.getItem("movies")) || [];
+}
+
+function saveMovies(movies) {
+    localStorage.setItem("movies", JSON.stringify(movies));
+}
+
+function displayMovies() {
+    let movies = getMovies();
+
+    list.innerHTML = "";
+
+    movies.forEach(function(movie, index) {
+        let li = document.createElement("li");
+
+        let span = document.createElement("span");
+        span.textContent = movie + " ";
+
+        let deleteBtn = document.createElement("button");
+        deleteBtn.textContent = "Delete";
+
+        deleteBtn.addEventListener("click", function() {
+            deleteMovie(index);
+        });
+
+        li.appendChild(span);
+        li.appendChild(deleteBtn);
+
+        list.appendChild(li);
+    });
+}
+
+function deleteMovie(index) {
+    let movies = getMovies();
+
+    movies.splice(index, 1);
+    saveMovies(movies);
+    displayMovies();
+}
+
+btn.addEventListener("click", function() {
+    let movie = input.value.trim();
+
+    if (movie === "") return;
+
+    let movies = getMovies();
+  
+    movies.push(movie);
+    saveMovies(movies);
+    input.value = "";
+    displayMovies();
+});
+
+displayMovies();
+  </script>
+</body>
+</html>
