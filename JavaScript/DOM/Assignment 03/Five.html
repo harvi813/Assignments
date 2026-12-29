@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One</title>
+</head>
+<body>
+<button id="btn">Display Details</button>
+<div id="result"></div>
+
+<script>
+    localStorage.setItem("name", "Harvi");
+    localStorage.setItem("hobby", "Coding");
+    localStorage.setItem("country", "India");
+
+    let btn = document.querySelector("#btn");
+    let result = document.querySelector("#result");
+
+    btn.addEventListener("click", function() {
+        let name = localStorage.getItem("name");
+        let hobby = localStorage.getItem("hobby");
+        let country = localStorage.getItem("country");
+
+        result.textContent =
+            "Name: " + name +
+            " | Hobby: " + hobby +
+            " | Country: " + country;
+    });
+</script>
+</body>
+</html>
