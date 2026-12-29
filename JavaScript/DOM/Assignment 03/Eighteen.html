@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+  <h2>My Skills</h2>
+<ul id="skillList"></ul>
+  <script>
+    let list = document.querySelector("#skillList");
+
+function getSkills() {
+    return JSON.parse(localStorage.getItem("skills")) || [];
+}
+
+function displaySkills() {
+    let skills = getSkills();
+
+    list.innerHTML = "";
+
+    skills.forEach(function(skill) {
+        let li = document.createElement("li");
+
+        li.textContent = skill.name;
+
+        if (skill.learned === true) {
+            li.style.color = "green";
+        } else {
+            li.style.color = "gray";
+        }
+        list.appendChild(li);
+    });
+}
+
+displaySkills();
+  </script>
+</body>
+</html>
